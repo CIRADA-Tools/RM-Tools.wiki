@@ -1,6 +1,6 @@
 # RM-tools
 
-Welcome to the RM-tools wiki. This wiki will include documentation on how to [install](../Installation) and use RM-tools, as well as notes on the underlying implementation and calculations (including error calculations).
+Welcome to the RM-tools wiki. This wiki will include documentation on how to [install](Installation) and use RM-tools, as well as notes on the underlying implementation and calculations (including error calculations).
 
 This wiki is a work in progress, so if there is information missing that you would like to know, please contact the maintainers and we can prioritize adding it.
 
