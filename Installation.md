@@ -2,11 +2,11 @@
 
 The simplest way to install RM-tools is to download the source code and install it using pip. This will ensure the core dependencies are satisfied and will set up the command line tools.
 
-The code can be downloaded [here](https://github.com/CIRADA-Tools/RM/archive/master.zip). To install: unzip the code, open a terminal and navigate to the unzipped directory, and execute: `pip install -e .`.
+The code can be downloaded [here](https://github.com/CIRADA-Tools/RM/archive/master.zip). To install: unzip the code, open a terminal and navigate to the unzipped directory, and execute: `pip install -e .`
 
 ## Alternatives
 
-If you do not have pip, but do have the setuptools package, you can install RM-tools similarly by navigating to the unzipped folder and running the following command `python setup.py build install`.
+If you do not have pip, but do have the setuptools package, you can install RM-tools similarly by navigating to the unzipped folder and running the following command `python setup.py build install`
 
 If you do not wish to install the package into your Python installation, the code can be run by directly calling the top level programs (e.g., `python RMtools_1D/do_RMsynth_1D.py -h`), but it is likely that some functions will import properly unless the RM-tools directory is added to the Python path.
 
@@ -20,3 +20,5 @@ matplotlib
 astropy  
 
 If QU-fitting is going to be used, pymultinest is also required. Installation instructions for pymultinest can be found [here](https://johannesbuchner.github.io/PyMultiNest/install.html).
+
+If parallelization of RM-clean is going to be used, schwimmbad is required. Installation instructions can be found [here](https://schwimmbad.readthedocs.io/en/latest/install.html)
