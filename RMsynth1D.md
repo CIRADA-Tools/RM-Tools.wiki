@@ -25,18 +25,18 @@ Setting the `-S` save arrays flag will create several files with the results of 
 * _weight.dat: a text file containing the calculated channels weights, with two columns: frequency and weight
 
 ### Parameters/Options
-`-h` Print the help documentation to the terminal
-`-t` Fit a Gaussian to the RMSF [False]. By default, the RMSF is determined by measuring the width of the half power level in the RMSF. This option will fit a Gaussian to the main lobe, and derive the FWHM from the Gaussian fit.
-`-l PHIMAX` Supply a number to set the range of Faraday depths over which to calculate the FDF. The resulting FDF will go from -PHIMAX rad/m^2 to +PHIMAX rad/m^2. By default, RMtools will calculate the 50% bandwidth depolarization threshold (using the equation from Brentjens & de Bruyn 2005) and will set the PHIMAX to the larger of this value or 600 rad/m^2.
-`-d DPHI` Supply a number to set the sample spacing in Faraday depth, in rad/m^2. The FDF will be calculated in steps of this size, symmetrically around zero out to +/-PHIMAX. If PHIMAX is not a multiple of DPHI then PHIMAX will be decreased to the nearest multiple. The default value is determined by the `-s` flag below.
-`-s NSAMPLES` Supply a number to set the sample spacing DPHI to correspond to NSAMPLES points per RMSF FWHM. This value will be ignored if the `-d` flag is used to manually set the sample spacing. The default behaviour is to have 10 samples across the FWHM (a high oversampling ratio).
-`-w WEIGHTTYPE` Supply a string with a valid weighting option to use that channel weighting scheme. Valid options are 'inverse variance' (default), which weights each channel as the inverse square of the Stokes Q and U error, or 'uniform', which weights each channel equally.
-`-o POLYORD` Supply an integer to set the order of polynomial with which to fit the Stokes I spectrum. Default is 2 (quadratic fit).
-`-i` Ignore the Stokes I spectrum (do not divide Stokes Q and U by the fitted Stokes I spectrum). Default behaviour is to fit and divide the Stokes I spectrum.
-`-b` Use 64-bit float point numbers internally. Default is to use 32-bit numbers.
-`-p` Output the figures to screen. Default is to not produce plots.
-`-v` Verbose model: output the peak-fitting results to the terminal.
-`-S` Save the results to text files.
+`-h` Print the help documentation to the terminal. 
+`-t` Fit a Gaussian to the RMSF [False]. By default, the RMSF is determined by measuring the width of the half power level in the RMSF. This option will fit a Gaussian to the main lobe, and derive the FWHM from the Gaussian fit.  
+`-l PHIMAX` Supply a number to set the range of Faraday depths over which to calculate the FDF. The resulting FDF will go from -PHIMAX rad/m^2 to +PHIMAX rad/m^2. By default, RMtools will calculate the 50% bandwidth depolarization threshold (using the equation from Brentjens & de Bruyn 2005) and will set the PHIMAX to the larger of this value or 600 rad/m^2.  
+`-d DPHI` Supply a number to set the sample spacing in Faraday depth, in rad/m^2. The FDF will be calculated in steps of this size, symmetrically around zero out to +/-PHIMAX. If PHIMAX is not a multiple of DPHI then PHIMAX will be decreased to the nearest multiple. The default value is determined by the `-s` flag below.  
+`-s NSAMPLES` Supply a number to set the sample spacing DPHI to correspond to NSAMPLES points per RMSF FWHM. This value will be ignored if the `-d` flag is used to manually set the sample spacing. The default behaviour is to have 10 samples across the FWHM (a high oversampling ratio).  
+`-w WEIGHTTYPE` Supply a string with a valid weighting option to use that channel weighting scheme. Valid options are 'inverse variance' (default), which weights each channel as the inverse square of the Stokes Q and U error, or 'uniform', which weights each channel equally.  
+`-o POLYORD` Supply an integer to set the order of polynomial with which to fit the Stokes I spectrum. Default is 2 (quadratic fit).  
+`-i` Ignore the Stokes I spectrum (do not divide Stokes Q and U by the fitted Stokes I spectrum). Default behaviour is to fit and divide the Stokes I spectrum.  
+`-b` Use 64-bit float point numbers internally. Default is to use 32-bit numbers.  
+`-p` Output the figures to screen. Default is to not produce plots.  
+`-v` Verbose model: output the peak-fitting results to the terminal.  
+`-S` Save the results to text files.  
 `-D` Turn on debugging messages and plots.
 
 
