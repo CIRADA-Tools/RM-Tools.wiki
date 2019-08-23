@@ -25,7 +25,7 @@ Setting the `-S` save arrays flag will create several files with the results of 
 * _weight.dat: a text file containing the calculated channels weights, with two columns: frequency and weight
 
 ### Parameters/Options
-`-h` Print the help documentation to the terminal. 
+`-h` Print the help documentation to the terminal.  
 `-t` Fit a Gaussian to the RMSF [False]. By default, the RMSF is determined by measuring the width of the half power level in the RMSF. This option will fit a Gaussian to the main lobe, and derive the FWHM from the Gaussian fit.  
 `-l PHIMAX` Supply a number to set the range of Faraday depths over which to calculate the FDF. The resulting FDF will go from -PHIMAX rad/m^2 to +PHIMAX rad/m^2. By default, RMtools will calculate the 50% bandwidth depolarization threshold (using the equation from Brentjens & de Bruyn 2005) and will set the PHIMAX to the larger of this value or 600 rad/m^2.  
 `-d DPHI` Supply a number to set the sample spacing in Faraday depth, in rad/m^2. The FDF will be calculated in steps of this size, symmetrically around zero out to +/-PHIMAX. If PHIMAX is not a multiple of DPHI then PHIMAX will be decreased to the nearest multiple. The default value is determined by the `-s` flag below.  
@@ -41,9 +41,21 @@ Setting the `-S` save arrays flag will create several files with the results of 
 
 
 ### Calling inside a script
-
+If desired, it is possible to import RMsynth1D into Python and run it inside another script. To do this, use the following Python command: `from RMtools_1D.cl_RMsynth_1d import run_rmsynth`. This allows the use of the `run_rmsynth()` function, which behaves identically to the command line version. The data is supplied as an array or list of 7 arrays, corresponding to the columns described above in Inputs. The other options defined by the input parameters/flags can be set as Python variables.
 
 ## Using the _fromFITS version
+RMsynth1D_fromFITS is a prototype of a variant of RMsynth1D that operates directly on FITS files, rather than requiring the user to write out a text file. The main inputs and outputs are the same as the base version, except as documented here.
 
+Instead of a single text file for input, it expect the following input parameters:
+* Stokes Q cube file name
+* Stokes U cube file name
+* x coordinate of desired pixel
+* y coordinate of desired pixel
 
-## Algorithms
+The x and y coordinates are assumed to be in pixel units, 1-indexed (following FITS convention), unless the `-c` flag is set. The `-c` sky-coordinates flag treats the supplied x and y coordinates as being sky coordinates (in whatever sky frame the files use) in decimal degrees. Sexigessimal coordinates are not yet supported.
+
+There is also a `-I STOKESI_FITS` flag for the user to supply a Stokes I file. If supplied, the Stokes I spectrum is pulled from the same pixel; otherwise Stokes I is ignored.
+
+At this time, no uncertainty values can be supplied for this version. The code inputs an arbitrary error of 10^-3 flux units, so the outputs errors are not meaningful. If a user desires a version that can input uncertainty maps they should put in a feature request on GitHub.
+
+### Algorithms
