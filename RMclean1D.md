@@ -9,7 +9,15 @@ Invoking with the `-h` flag set will produce the help text with the list of opti
 RMclean1D uses the `-S` outputs from RMsynth1D, which must be run first before running RMclean1D. While the input filename is the original file, this file is not used and only the _FDFdirty.dat, _RMSF.dat, and _weight.dat files are opened.
 
 ### Outputs
-!!!TO-DO!!!
+The following files are automatically saved (without requiring a flag to be set):  
+* _FDFclean.dat: the cleaned FDF as a 3 column file similar to the dirty spectrum: Faraday depth, Stokes Q, Stokes U.  
+* _FDFmodel.dat: the (complex) clean component model, with the same 3 columns.
+* _RMclean.dat: a text file with a list of outputs of the FDF and peak fitting, in a '\<parameter\>=\<value\>'  format. Mostly the same as the _RMsynth.dat file, but after Cleaning and with additional outputs.  
+* _RMclean.json: the same outputs as _RMclean.dat, but in JSON format.
+
+If the `-v` flag is set, some (but not all) of the results of the peak fitting are printed to the terminal.
+
+If the `-p` flag is set, a pair of plots showing the dirty and cleaned FDF, clean components, residuals and clean threshold are displayed.
 
 ### Parameters/Options
 `-h` Print the help documentation to the terminal.  
@@ -25,3 +33,4 @@ The current implementation of RMclean1D is strongly tied to the format of the ou
 
 
 ### Algorithms
+I will add a more detailed description of the underlying algorithms at a later date.
