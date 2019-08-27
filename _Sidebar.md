@@ -1,7 +1,4 @@
-**[Home](https://github.com/CIRADA-Tools/RM/wiki)**
-*** 
-**[[Installation|Installation]]**
-***
-**[[RMsynth1D|RMsynth1D]]**
-***
-**[[RMcleanD|RMclean1D]]**
+**[Home](https://github.com/CIRADA-Tools/RM/wiki)  
+[[Installation|Installation]]  
+[[RMsynth1D|RMsynth1D]]  
+[[RMclean1D|RMclean1D]]**
