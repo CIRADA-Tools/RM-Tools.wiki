@@ -20,7 +20,7 @@ Setting the `-v` verbose flag will print the results of fitting the strongest pe
 Setting the `-S` save arrays flag will create several files with the results of RM synthesis. Each file has the same root name as the input file, with a suffix appended:
 * _FDFdirty.dat: a text file of the dirty FDF with 3 columns: Faraday depth, Q, and U
 * _RMSF.dat: a similar text file for the RMSF.
-* _RMsynth.dat: a text file with a list of outputs of the FDF and peak fitting, in a `<parameter>=<value>' format
+* _RMsynth.dat: a text file with a list of outputs of the FDF and peak fitting, in a `\<parameter\>=\<value\>' format
 * _RMsynth.json: a text file containing the same values as above, in a Javascript Object Notation (JSON) format (looks like a Python dictionary)
 * _weight.dat: a text file containing the calculated channels weights, with two columns: frequency and weight
 
