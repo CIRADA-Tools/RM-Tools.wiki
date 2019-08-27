@@ -1,5 +1,3 @@
-# RMSynth1D
-
 The 1D RM synthesis tools are used for performing RM synthesis on single lines of sight. There are two tools that differ only in the inputs: the base version takes a text file as input, while the _fromFITS version extracts values from a single pixel in the supplied FITS files but otherwise functions the same.
 
 ## Running
