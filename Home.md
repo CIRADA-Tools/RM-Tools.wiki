@@ -5,7 +5,9 @@ Welcome to the RM-tools wiki. This wiki will include documentation on how to [in
 This wiki is a work in progress, so if there is information missing that you would like to know, please contact the maintainers and we can prioritize adding it.
 
 ## What is RM-tools?
-RM-tools is a software package that implements rotation measure (RM) synthesis and Stokes QU-fitting for use on astronomical radio polarization analysis. Astronomical observations of the polarization of natural radio emission are used for the study of cosmic magnetism and related topics. More information can be found [here](http://www.dunlap.utoronto.ca/observational-research/galaxy-formation-and-evolution/cosmic-magnetism/) or [here](https://phys.org/news/2015-06-magnetism-manifests-universe.html).
+RM-tools is a software package that implements rotation measure (RM) synthesis and Stokes QU-fitting for use on astronomical radio polarization analysis. Astronomical observations of the polarization of natural radio emission are used for the study of cosmic magnetism and related topics. More information at the general public level can be found [here](http://www.dunlap.utoronto.ca/observational-research/galaxy-formation-and-evolution/cosmic-magnetism/) or [here](https://phys.org/news/2015-06-magnetism-manifests-universe.html).
+
+Users who are new to RM-synthesis or the analysis of radio polarization data are encouraged to contact Cameron Van Eck (contact details below) who is happy to have discussions about the theory and observation of radio polarization and Faraday rotation.
 
 ### Citing RM-tools
 RM-tools was initially developed by Cormac Purcell, and active development has been taken over by [CIRADA](http://cirada.org). A paper describing RM-tools is being written, so please cite Purcell et al (in prep) where possible, and/or include a link to this Github repository.
