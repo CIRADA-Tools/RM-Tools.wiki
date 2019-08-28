@@ -17,9 +17,9 @@ RMclean3D produces several output FITS files, as follows:
 ### Parameters/Options
 `-h` Print the help documentation to the terminal.  
 `-c CUTOFF_mJy` Supply a number to set the cutoff, in flux units. Note that it assumes that the input cubes are in Jy and that the cutoff is in mJy, so be aware that the cutoff will be made 1000 times smaller inside the program. This bizarre behaviour will be removed soon. If a cutoff is not supplied then each pixel will be cleaned with the maximum number of clean components.  
-`-n MAXITER` Supply an integer to set the maximum number of CLEAN iterations to be performed per pixel. Default is 1000.
-`-g GAIN` Supply a number to set the CLEAN loop gain (fraction of identified peak to be modeled as a CLEAN component and subtracted). Default value is 0.1.
-`-o PREFIXOUT` Supply the filename prefix that the output files should have. This will be prepended to all the files saved.
+`-n MAXITER` Supply an integer to set the maximum number of CLEAN iterations to be performed per pixel. Default is 1000.  
+`-g GAIN` Supply a number to set the CLEAN loop gain (fraction of identified peak to be modeled as a CLEAN component and subtracted). Default value is 0.1.  
+`-o PREFIXOUT` Supply the filename prefix that the output files should have. This will be prepended to all the files saved.  
 `-f` Separate the Stokes Q/U/P outputs into individual files. Currently the default is to combine these as multiple extensions in a single FITS file. With this flag selected 3 FITS files are written for each output: \_real\_ (Stokes Q), \_im\_ (Stokes U), \_tot\_ (P, polarized intensity).  
 `-v` Print verbose messages, including the progress bar (disabled during parallel processsing).  
 `--ncores N_CORES` Supply a positive integer to set the number of cores to be used for parallel processing. If not set, parallel processing will not be used.  
