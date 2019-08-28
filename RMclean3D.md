@@ -1,0 +1,35 @@
+The 3D RMclean algorithm applies CLEAN independently to every pixel in a Faraday depth cube. RMclean3D is designed to run out the outputs of RMsynth3D. Since each pixel is independent, RMclean3D has been set up to allow parallel processing.
+
+## Running
+If RMtools has been installed with terminal commands, then RMclean3D can be invoked from the command line as `rmclean3d <dirtyFDF> <RMSF> <options>`, otherwise it must be invoked as a Python script as `python <RMtools directory>/RMtools_3D/do_RMclean_3D.py` <dirtyFDF> <RMSF> <options>`.
+
+Invoking with the `-h` flag will produce the help text with the list of option flags.
+
+### Inputs
+RMclean3D takes two files as inputs, a dirtyFDF cube and the corresponding RMSF cube, in the format output from RMsynth3D. Specifically, it expects the cubes to be in the single-file format, with multiple extensions, produced when the `-f` flag is not used.
+
+### Outputs
+RMclean3D produces several output FITS files, as follows:  
+* FDF_clean.fits: A FITS cube in the same format as FDF_dirty.fits, containing the Faraday depth cubes of the cleaned FDFs.  
+* FDF_CC.fits: A FITS cube with the same format as FDF_clean.fits, containing the complex clean components found by CLEAN.  
+* CLEAN_nIter.fits: A map (same dimensions as the cubes, but without the Faraday depth axis) showing the number of CLEAN iterations used for each pixel.
+
+### Parameters/Options
+`-h` Print the help documentation to the terminal.  
+`-c CUTOFF_mJy` Supply a number to set the cutoff, in flux units. Note that it assumes that the input cubes are in Jy and that the cutoff is in mJy, so be aware that the cutoff will be made 1000 times smaller inside the program. This bizarre behaviour will be removed soon. If a cutoff is not supplied then each pixel will be cleaned with the maximum number of clean components.  
+`-n MAXITER` Supply an integer to set the maximum number of CLEAN iterations to be performed per pixel. Default is 1000.
+`-g GAIN` Supply a number to set the CLEAN loop gain (fraction of identified peak to be modeled as a CLEAN component and subtracted). Default value is 0.1.
+`-o PREFIXOUT` Supply the filename prefix that the output files should have. This will be prepended to all the files saved.
+`-f` Separate the Stokes Q/U/P outputs into individual files. Currently the default is to combine these as multiple extensions in a single FITS file. With this flag selected 3 FITS files are written for each output: \_real\_ (Stokes Q), \_im\_ (Stokes U), \_tot\_ (P, polarized intensity).  
+`-v` Print verbose messages, including the progress bar (disabled during parallel processsing).  
+`--ncores N_CORES` Supply a positive integer to set the number of cores to be used for parallel processing. If not set, parallel processing will not be used.  
+`--chunk CHUNK` Supply a positive integer to set how many pixels will be given to a parallel process at a time.  
+`--mpi` Use MPI for parallel processing. Overrides the `--ncores` and `--chunk` keywords.  
+
+
+### Parallelization
+
+
+### Algorithms
+
+
