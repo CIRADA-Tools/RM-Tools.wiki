@@ -12,7 +12,11 @@ Users who are new to RM-synthesis or the analysis of radio polarization data are
 ### Citing RM-tools
 RM-tools was initially developed by Cormac Purcell, and active development has been taken over by [CIRADA](http://cirada.org). A paper describing RM-tools is being written, so please cite Purcell et al (in prep) where possible, and/or include a link to this Github repository.
 
-### Contact:
+### Contact
 The current primary maintainer is Cameron Van Eck (cameron.van.eck (at) dunlap.utoronto.ca). If you find a bug or have a request for a new feature, please submit it through the Github 'Issues' page so that we can document it.
 
-Last updated 27 August 2019.
+### Acknowledgements
+
+We would like to thank the following individuals for their contributions to RM-tools, though direct code contributions, debugging, or testing: Alec Thomson, Mathew Alger, Boris Gbeasor, Anna Ordog, Jeroen Stil, Shinsuke Ideguchi, and Shannon Vanderwoude.
+
+Last updated 28 August 2019.
