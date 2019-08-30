@@ -10,6 +10,8 @@ RMsynth1D expects the input to be the form of an ASCII text file, with 7 columns
 
 *: Currently, RMtools assumes the inputs are in Jy or Jy/beam, and converts to mJy internally. Any input units can be used, but be aware that the values will be multiplied by 1000. This behaviour will be removed in a future version.
 
+If no Stokes I data is available, RMsynth1D will also accept a file with 5 columns: frequency (in Hz), Stokes Q, Stokes U, error in Q, error in U.
+
 ### Outputs
 If no output options are selected, _no outputs are produced_. Setting the `-p` flag will activate the plots: Figure 1 shows the input data: the Stokes I spectrum (top left), the Stokes q, u, and polarized intensity spectra (bottom left), the polarization angle spectrum (top right), and Stokes q/u plane (bottom right). Figure 2 shows the RMSF (top panel) and the dirty Faraday dispersion function (FDF, bottom panel). The plots can be saved manually.
 
@@ -28,7 +30,7 @@ Setting the `-S` save arrays flag will create several files with the results of 
 `-l PHIMAX` Supply a number to set the range of Faraday depths over which to calculate the FDF. The resulting FDF will go from -PHIMAX rad/m^2 to +PHIMAX rad/m^2. By default, RMtools will calculate the 50% bandwidth depolarization threshold (using the equation from Brentjens & de Bruyn 2005) and will set the PHIMAX to the larger of this value or 600 rad/m^2.  
 `-d DPHI` Supply a number to set the sample spacing in Faraday depth, in rad/m^2. The FDF will be calculated in steps of this size, symmetrically around zero out to +/-PHIMAX. If PHIMAX is not a multiple of DPHI then PHIMAX will be decreased to the nearest multiple. The default value is determined by the `-s` flag below.  
 `-s NSAMPLES` Supply a number to set the sample spacing DPHI to correspond to NSAMPLES points per RMSF FWHM. This value will be ignored if the `-d` flag is used to manually set the sample spacing. The default behaviour is to have 10 samples across the FWHM (a high oversampling ratio).  
-`-w WEIGHTTYPE` Supply a string with a valid weighting option to use that channel weighting scheme. Valid options are 'inverse variance' (default), which weights each channel as the inverse square of the Stokes Q and U error, or 'uniform', which weights each channel equally.  
+`-w WEIGHTTYPE` Supply a string with a valid weighting option to use that channel weighting scheme. Valid options are 'variance' (default), which weights each channel as the inverse square of the Stokes Q and U error, or 'uniform', which weights each channel equally.  
 `-o POLYORD` Supply an integer to set the order of polynomial with which to fit the Stokes I spectrum. Default is 2 (quadratic fit).  
 `-i` Ignore the Stokes I spectrum (do not divide Stokes Q and U by the fitted Stokes I spectrum). Default behaviour is to fit and divide the Stokes I spectrum.  
 `-b` Use 64-bit float point numbers internally. Default is to use 32-bit numbers.  
@@ -56,4 +58,23 @@ There is also a `-I STOKESI_FITS` flag for the user to supply a Stokes I file. I
 
 At this time, no uncertainty values can be supplied for this version. The code inputs an arbitrary error of 10^-3 flux units, so the outputs errors are not meaningful. If a user desires a version that can input uncertainty maps they should put in a feature request on GitHub.
 
-### Algorithms
+## Algorithms
+
+### RM Synthesis:
+
+RM-tools RM synthesis uses a non-grided discrete Fourier transform to compute the FDF. The advantage of this is that it automatically handles non-uniform sampling in wavelength^2 (which occurs because sampling is usually uniform in frequency) as well as gaps in sampling (which can come from combining data at different bands) without any artifacts introduced by re-griding the data. The cost of this is that FFT algorithms cannot be used, making the computation somewhat more expensive.
+
+Weighting of the input data can be applied, with two options being available currently: uniform and inverse variance. Uniform weighting (or no weights) treats every channel equally. This gives the smallest RMSF possible with a given set of data, at the cost of producing slightly noisier FDFs. Inverse variance weighting down-weights noisy channels, producing FDFs with lower noise at the cost of RMSF width. Inverse variance also requires that the noise be estimated accurately in order to produce optimum results. If all channels have the same noise levels then this is equivalent to uniform weighting.
+
+Since the FDF is computed at discrete values, the spacing between computed samples and the distance in Faraday depth over which to sample must be defined. The default values for the maximum Faraday depth and Faraday depth sampling are calculated from Equations 61 and 63 of Brentjens & de Bruyn (2005) which give simple predictions for the FWHM of the RMSF, and the Faraday depth at which bandwidth depolarization become significant. The FWHM of the RMSF is estimated to be approximately 2*sqrt(3)/(wavelength^2_max - wavelength^2_min), using the maximum and minimum wavelengths of the input data. If a sampling size is not set by the user (with the `-d` flag), it then it will default to a fraction of the estimated FWHM; specifically it is set to FWHM/NSAMPLES, where NSAMPLES is the value set by the `-s` flag (defaults to 10). The default values produce FDFs that are heavily oversampled, which is mildly helpful for analysis but takes longer to compute, so lower oversampling values (coarser sampling) can often be used without sacrificing quality of the result.
+
+Stokes I removal.
+
+Noise estimation.
+
+### Peak fitting:
+RMsynth1D also implements a peak fitting algorithm to determine the RM and polarized intensity of a source with a precision better than the sampling size. This algorithm only identifies the brightest peak present, and does not search for or characterize any other structure in the FDF. The peak is identified by searching the FDF for the highest polarized intensity.* That sample and the two adjacent to it are extracted and a parabola is fitted to those 3 points. The horizontal and vertical coordinates of the top of the parabola are extracted and taken to the the RM and peak polarized flux respectively. Stokes Q and U values for the peak (which are used to calculate the polarization angle) are extracted by interpolating between the two nearest samples to the fitted Faraday depth of the peak.
+
+*: The two edge samples are not included in the search for the brightest peak, as this would cause the next step to fail.
+
+Peak characterization.
