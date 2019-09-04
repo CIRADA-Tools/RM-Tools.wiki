@@ -15,6 +15,8 @@ RM-tools was initially developed by Cormac Purcell, and active development has b
 ### Contact
 The current primary maintainer is Cameron Van Eck (cameron.van.eck (at) dunlap.utoronto.ca). If you find a bug or have a request for a new feature, please submit it through the Github 'Issues' page so that we can document it.
 
+RM-tools is a work in progress, so new features can still be added. If you have an idea for something you would like to see added to RM-tools, please submit a feature request through Github.
+
 ### Acknowledgements
 
 We would like to thank the following individuals for their contributions to RM-tools, though direct code contributions, debugging, or testing: Alec Thomson, Mathew Alger, Boris Gbeasor, Anna Ordog, Jeroen Stil, Shinsuke Ideguchi, and Shannon Vanderwoude.
