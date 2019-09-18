@@ -19,6 +19,6 @@ RM-tools is a work in progress, so new features can still be added. If you have 
 
 ### Acknowledgements
 
-We would like to thank the following individuals for their contributions to RM-tools, though direct code contributions, debugging, or testing: Alec Thomson, Mathew Alger, Boris Gbeasor, Anna Ordog, Jeroen Stil, Shinsuke Ideguchi, and Shannon Vanderwoude.
+We would like to thank the following individuals for their contributions to RM-tools, though direct code contributions, debugging, or testing: Alec Thomson, Mathew Alger, Boris Gbeasor, Anna Ordog, Jeroen Stil, Shinsuke Ideguchi, Shannon Vanderwoude, Bryan Gaensler, and Ariel Amaral.
 
 Last updated 28 August 2019.
