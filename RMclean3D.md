@@ -30,6 +30,8 @@ RMclean3D produces several output FITS files, as follows:
 ### Parallelization
 The option to use parallel processing with RMclean3D was recently added but not yet extensively tested. This requires the use of the Python module 'schwimmbad', which must be installed before using the parallelization feature (but is not required for normal use). This feature is only activated if one of the parallelization flags is set (`--ncores` or `--mpi`). Using the MPI parallelization requires the user to have MPI working on their machine.
 
+At the moment, it seems that the parallelization only works on data files smaller than 4 GB. This has not yet been explored in detail, and a solution has not yet been investigated.
+
 Since this feature has not been tested extensively, we would be greatly appreciate if users experimenting with this feature could comment on the effectiveness.
 
 ### Algorithms
