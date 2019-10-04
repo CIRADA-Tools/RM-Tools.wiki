@@ -6,9 +6,7 @@ If RMtools has been installed with terminal commands, then RMSynth1D can be invo
 Invoking with the `-h` flag set will produce the help text with the list of option flags.
 
 ### Inputs
-RMsynth1D expects the input to be the form of an ASCII text file, with 7 columns: frequency (in Hz), Stokes I, Stokes Q, Stokes U, error in I, error in Q, error in U.* Each row is a single channel. No header is expected.
-
-*: Currently, RMtools assumes the inputs are in Jy or Jy/beam, and converts to mJy internally. Any input units can be used, but be aware that the values will be multiplied by 1000. This behaviour will be removed in a future version.
+RMsynth1D expects the input to be the form of an ASCII text file, with 7 columns: frequency (in Hz), Stokes I, Stokes Q, Stokes U, error in I, error in Q, error in U. Each row is a single channel. No header is expected.
 
 If no Stokes I data is available, RMsynth1D will also accept a file with 5 columns: frequency (in Hz), Stokes Q, Stokes U, error in Q, error in U.
 
@@ -37,7 +35,8 @@ Setting the `-S` save arrays flag will create several files with the results of 
 `-p` Output the figures to screen. Default is to not produce plots.  
 `-v` Verbose model: output the peak-fitting results to the terminal.  
 `-S` Save the results to text files.  
-`-D` Turn on debugging messages and plots.
+`-D` Turn on debugging messages and plots.  
+`-U Units` Supply a string with the name of the units (e.g., 'Jy/beam','K','mJy'). Used in the axis labels of the plots, and the text of the verbose outputs. Defaults to Jy/beam.
 
 
 ### Calling inside a script
