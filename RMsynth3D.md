@@ -29,7 +29,7 @@ The _maxPI and _peakRM maps are calculated from the Faraday depth values sampled
 `-d DPHI` Supply a number to set the sample spacing in Faraday depth, in rad/m^2. The FDF will be calculated in steps of this size, symmetrically around zero out to +/-PHIMAX. If PHIMAX is not a multiple of DPHI then PHIMAX will be decreased to the nearest multiple. The default value is determined by the -s flag below.  
 `-s NSAMPLES` Supply a number to set the sample spacing DPHI to correspond to NSAMPLES points per RMSF FWHM. This value will be ignored if the -d flag is used to manually set the sample spacing. The default behaviour is to have 10 samples across the FWHM (a high oversampling ratio).  
 `-o PREFIXOUT` Supply the filename prefix that the output files should have. This will be prepended to all the files saved (as described in [[Outputs|RMsynth3D#outputs]]).  
-`-f` Separate the Stokes Q/U/P outputs into individual files. Currently the default is to combine these as multiple extensions in a single FITS file. With this flag selected 3 FITS files are written for each output: \_real\_ (Stokes Q), \_im\_ (Stokes U), \_tot\_ (P, polarized intensity).  
+`-f` Store different Stokes as FITS extensions. Normally, 3 FITS files are written for each output: \_real\_ (Stokes Q), \_im\_ (Stokes U), \_tot\_ (P, polarized intensity). If this flag is activated then these will be combined into a single FITS file with multiple extensions.  
 `-v` Activate verbose messaging (including progress bar to indicate progress towards completion).  
 `-R` Set to skip the calculation of the RMSF. By default the RMSF cube is calculated along with the dirty FDF, but this can be suppressed with this flag in order to reduce computational load.
 
