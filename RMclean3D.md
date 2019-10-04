@@ -6,7 +6,7 @@ If RMtools has been installed with terminal commands, then RMclean3D can be invo
 Invoking with the `-h` flag will produce the help text with the list of option flags.
 
 ### Inputs
-RMclean3D takes two files as inputs, a dirtyFDF cube and the corresponding RMSF cube, in the format output from RMsynth3D. Specifically, it expects the cubes to be in the single-file format, with multiple extensions, produced when the `-f` flag is not used.
+RMclean3D takes two files as inputs, a dirtyFDF cube and the corresponding RMSF cube, in the format output from RMsynth3D. Specifically, it expects the cubes to be in the multiple-file format, produced when the `-f` flag is not used. Supply any of the appropriate output files (\_real\_, \_im\_, or \_tot\_) for both the cube and the RMSF. Both the real and imaginary cubes must be present for code to run; the \_tot\_ cubes are not necessary.
 
 ### Outputs
 RMclean3D produces several output FITS files, as follows:  
@@ -20,7 +20,7 @@ RMclean3D produces several output FITS files, as follows:
 `-n MAXITER` Supply an integer to set the maximum number of CLEAN iterations to be performed per pixel. Default is 1000.  
 `-g GAIN` Supply a number to set the CLEAN loop gain (fraction of identified peak to be modeled as a CLEAN component and subtracted). Default value is 0.1.  
 `-o PREFIXOUT` Supply the filename prefix that the output files should have. This will be prepended to all the files saved.  
-`-f` Separate the Stokes Q/U/P outputs into individual files. Currently the default is to combine these as multiple extensions in a single FITS file. With this flag selected 3 FITS files are written for each output: \_real\_ (Stokes Q), \_im\_ (Stokes U), \_tot\_ (P, polarized intensity).  
+`-f` Store outputs as files with multiple extensions. Normally, 3 FITS files are written for each output: \_real\_ (Stokes Q), \_im\_ (Stokes U), \_tot\_ (P, polarized intensity). If the flag is set, this are combined into a single FITS file with multiple extensions.  
 `-v` Print verbose messages, including the progress bar (disabled during parallel processsing).  
 `--ncores N_CORES` Supply a positive integer to set the number of cores to be used for parallel processing. If not set, parallel processing will not be used.  
 `--chunk CHUNK` Supply a positive integer to set how many pixels will be given to a parallel process at a time.  
