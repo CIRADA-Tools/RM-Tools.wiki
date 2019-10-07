@@ -1,7 +1,7 @@
 The 3D RMclean algorithm applies CLEAN independently to every pixel in a Faraday depth cube. RMclean3D is designed to run out the outputs of RMsynth3D. Since each pixel is independent, RMclean3D has been set up to allow parallel processing.
 
 ## Running
-If RMtools has been installed with terminal commands, then RMclean3D can be invoked from the command line as `rmclean3d <dirtyFDF> <RMSF> <options>`, otherwise it must be invoked as a Python script as `python <RMtools directory>/RMtools_3D/do_RMclean_3D.py` <dirtyFDF> <RMSF> <options>`.
+If RMtools has been installed with terminal commands, then RMclean3D can be invoked from the command line as `rmclean3d <dirtyFDF> <RMSF> <options>`, otherwise it must be invoked as a Python script as `python <RMtools directory>/RMtools_3D/do_RMclean_3D.py <dirtyFDF> <RMSF> <options>`.
 
 Invoking with the `-h` flag will produce the help text with the list of option flags.
 
