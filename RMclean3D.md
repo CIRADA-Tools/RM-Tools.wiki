@@ -16,7 +16,7 @@ RMclean3D produces several output FITS files, as follows:
 
 ### Parameters/Options
 `-h` Print the help documentation to the terminal.  
-`-c CUTOFF_mJy` Supply a number to set the cutoff, in flux units. Note that it assumes that the input cubes are in Jy and that the cutoff is in mJy, so be aware that the cutoff will be made 1000 times smaller inside the program. This bizarre behaviour will be removed soon. If a cutoff is not supplied then each pixel will be cleaned with the maximum number of clean components.  
+`-c CUTOFF_mJy` Supply a number to set the cutoff, in flux units. If a cutoff is not supplied then each pixel will be cleaned with the maximum number of clean components.  
 `-n MAXITER` Supply an integer to set the maximum number of CLEAN iterations to be performed per pixel. Default is 1000.  
 `-g GAIN` Supply a number to set the CLEAN loop gain (fraction of identified peak to be modeled as a CLEAN component and subtracted). Default value is 0.1.  
 `-o PREFIXOUT` Supply the filename prefix that the output files should have. This will be prepended to all the files saved.  
