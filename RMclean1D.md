@@ -21,7 +21,7 @@ If the `-p` flag is set, a pair of plots showing the dirty and cleaned FDF, clea
 
 ### Parameters/Options
 `-h` Print the help documentation to the terminal.  
-`-c CUTOFF` Supply a number to set the CLEAN cutoff, in flux units or in sigma. Positive values are treated as flux units (same units as FDF; be mindful of the change of 1000x between input data and output data [will be fixed in future version]). Negative values are treated as multiples of the theoretical noise level in the spectrum. Default value is -3 (3 sigma CLEAN threshold).  
+`-c CUTOFF` Supply a number to set the CLEAN cutoff, in flux units or in sigma. Positive values are treated as flux units (same units as FDF). Negative values are treated as multiples of the theoretical noise level in the spectrum. Default value is -3 (3 sigma CLEAN threshold).  
 `-n MAXITER` Supply an integer to set the maximum number of clean components/iterations run on the FDF. Default value is 1000.  
 `-g GAIN` Supply a number to set the CLEAN loop gain (fraction of identified peak to be modeled as Clean component and subtracted). Default value is 0.1.  
 `-p` Show the output plots. Default is to not show plots.  
