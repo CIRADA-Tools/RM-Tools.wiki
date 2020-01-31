@@ -110,13 +110,13 @@ polAngleFit_deg: polarization angle at the fitted Faraday depth of the peak, cal
 dPolAngleFit_deg: Error in the polarization angle above.  
 polAngle0Fit_deg: Derotated polarization angle (i.e. the angle at the point of emission), calculated by subtracting phiPeakPIfit_rm2\*lam0Sq_m2 from the polarization angle above.   
 dPolAngle0Fit_deg: Error in above.   
-Ifreq0: frequency corresponding to lam0Sq_m2, this is the reference frequency for the Stokes I, Q, and U values.  
-polyCoeffs=0.0,0.0,0.0,0.16542462157935248,-0.3042256718324129,1.13960919574401  
-IfitStat  
-IfitChiSqRed  
-lam0Sq_m2  
-freq0_Hz  
-fwhmRMSF: the full width at half max of the RMSF  
+Ifreq0: Stokes I value of the polynomial fit at the reference frequency freq0_Hz. Used to convert all internal fractional polarizations into fluxes.   
+polyCoeffs: coefficients of the polynomial fit to Stokes I (from highest order to lowest).  
+IfitStat: code returned by Stokes I polynomial fit code. Positive numbers indicate success and negative numbers or zero indicate failure. 
+IfitChiSqRed: reduced chi-squared value of the polynomial fit to the Stokes I spectrum.  
+lam0Sq_m2: The weighted average of the wavelength squared values of the channels used in the RM synthesis. As per Brentjens & de Bruyn (2005). this minimizes polarization angle swings between samples, so all angles in the Faraday depth spectrum correspond to this value of wavelength squared.  
+freq0_Hz: Frequency corresponding to lam0Sq_m2, this is the reference frequency for the Stokes I, Q, and U values.   
+fwhmRMSF: the full width at half max of the RMSF, by default computed from the theoretical formula in Brentjens & de Bruyn 2005, or found from a Gaussian fit if the `-t` flag is enabled.  
 dQU: typical noise in each channel.  
 dFDFth: theoretical noise in the Faraday depth spectrum, based on the channel errors.  
 units: Physical units of the polarized intensity and Stokes parameters.  
@@ -124,7 +124,7 @@ min_freq: lowest frequency used in the RM synthesis (i.e. with non-zero weight)
 max_freq: highest frequency used in the RM synthesis.  
 N_channels: Number of channels used in the RM synthesis.  
 median_channel_width: typical channel width, calculated by assuming that most channels are adjacent to each other (i.e. gaps between channels are relatively few).  
-fracPol  
+fracPol: fractional polarization of the peak, equal to the ratio of ampPeakPIfit to Ifreq0 (and thus is not bias corrected).    
 sigmaAddQ  The sigmaAdd parameters are a metric of Faraday complexity, by looking at how much variance in the Stokes Q/U spectra is not accounted for by a Faraday thin model. This is calculated, with errors, separately for Stokes Q and U.
 dSigmaAddMinusQ  
 dSigmaAddPlusQ  
