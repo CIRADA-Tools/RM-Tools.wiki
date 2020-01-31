@@ -87,7 +87,7 @@ dFDFrms: As above, but simply taking the root-mean-square instead of MADFM.
 phiPeakPIchan_rm2: Faraday depth of the sample with the highest polarized intensity. Accuracy is limited by the spacing between samples (set by the `-d` flag).  
 dPhiPeakPIchan_rm2: Error in Faraday depth. Does not account for quantization error.  
 ampPeakPIchan: Highest polarized intensity of any sample in the Faraday depth spectrum.  
-ampPeakPIchanEff: As above, but corrected for polarization bias if snrPIchan > 5. Correction formula is PI_eff = sqrt(PI^2 - 2.3*dFDFth^2).  
+ampPeakPIchanEff: As above, but corrected for polarization bias if snrPIchan > 5. Correction formula is PI_eff = sqrt(PI^2 - 2.3\*dFDFth^2).  
 dAmpPeakPIchan: Error in polarized intensity, equal to dFDFth.  
 snrPIchan: Signal to noise ratio in the (peak sample) polarized intensity. Calculated as the ratio of polarized intensity (without bias correction) to theoretical noise.  
 indxPeakPIchan  
@@ -95,7 +95,7 @@ peakFDFimagChan: Stokes U value of the peak sample.
 peakFDFrealChan: Stokes Q values of the peak sample.  
 polAngleChan_deg: polarization angle at the peak sample Faraday depth, calculated from the Q and U values above, at a reference wavelength squared of lam0Sq_m2. 
 dPolAngleChan_deg: Error in the polarization angle above.  
-polAngle0Chan_deg: Derotated polarization angle (i.e. the angle at the point of emission), calculated by subtracting phiPeakPIchan_rm2*lam0Sq_m2 from the polarization angle above.  
+polAngle0Chan_deg: Derotated polarization angle (i.e. the angle at the point of emission), calculated by subtracting phiPeakPIchan_rm2\*lam0Sq_m2 from the polarization angle above.  
 dPolAngle0Chan_deg: Error in above.  
 phiPeakPIfit_rm2: Faraday depth found by fitting the peak.  
 dPhiPeakPIfit_rm2: Error in peak Faraday depth.  
