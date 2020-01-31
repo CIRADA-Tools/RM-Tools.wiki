@@ -100,7 +100,7 @@ dPolAngle0Chan_deg: Error in above.
 phiPeakPIfit_rm2: Faraday depth found by fitting the peak.  
 dPhiPeakPIfit_rm2: Error in peak Faraday depth.  
 ampPeakPIfit: Polarized intensity found by fitting the peak, without bias correction.  
-ampPeakPIfitEff: As above, but corrected for polarization bias if snrPIfit > 5. Correction formula is PI_eff = sqrt(PI^2 - 2.3*dFDFth^2).  
+ampPeakPIfitEff: As above, but corrected for polarization bias if snrPIfit > 5. Correction formula is PI_eff = sqrt(PI^2 - 2.3\*dFDFth^2).  
 dAmpPeakPIfit: Error in polarized intensity, equal to dFDFth.  
 snrPIfit: Signal to noise ratio in the (fitted) polarized intensity. Calculated as the ratio of polarized intensity (without bias correction) to theoretical noise.  
 indxPeakPIfit  
@@ -108,7 +108,7 @@ peakFDFimagFit: Stokes U value at the fitted Faraday depth of the peak, calculat
 peakFDFrealFit: Stokes Q value at the fitted Faraday depth of the peak, calculated by interpolating between adjacent samples.  
 polAngleFit_deg: polarization angle at the fitted Faraday depth of the peak, calculated from the Q and U values above, at a reference wavelength squared of lam0Sq_m2.  
 dPolAngleFit_deg: Error in the polarization angle above.  
-polAngle0Fit_deg: Derotated polarization angle (i.e. the angle at the point of emission), calculated by subtracting phiPeakPIfit_rm2*lam0Sq_m2 from the polarization angle above.   
+polAngle0Fit_deg: Derotated polarization angle (i.e. the angle at the point of emission), calculated by subtracting phiPeakPIfit_rm2\*lam0Sq_m2 from the polarization angle above.   
 dPolAngle0Fit_deg: Error in above.   
 Ifreq0: frequency corresponding to lam0Sq_m2, this is the reference frequency for the Stokes I, Q, and U values.  
 polyCoeffs=0.0,0.0,0.0,0.16542462157935248,-0.3042256718324129,1.13960919574401  
