@@ -40,7 +40,7 @@ Setting the `-S` save arrays flag will create several files with the results of 
 
 
 ### Calling inside a script
-If desired, it is possible to import RMsynth1D into Python and run it inside another script. To do this, use the following Python command: `from RMtools_1D.do_RMsynth_1d import run_rmsynth`. This allows the use of the `run_rmsynth()` function, which behaves identically to the command line version. The data is supplied as an array or list of 7 arrays, corresponding to the columns described above in Inputs. The other options defined by the input parameters/flags can be set as Python variables.
+If desired, it is possible to import RMsynth1D into Python and run it inside another script. To do this, use the following Python command: `from RMtools_1D.do_RMsynth_1D import run_rmsynth`. This allows the use of the `run_rmsynth()` function, which behaves identically to the command line version. The data is supplied as an array or list of 7 arrays, corresponding to the columns described above in Inputs. The other options defined by the input parameters/flags can be set as Python variables.
 
 ## Using the _fromFITS version
 RMsynth1D_fromFITS is a prototype of a variant of RMsynth1D that operates directly on FITS files, rather than requiring the user to write out a text file. The main inputs and outputs are the same as the base version, except as documented here.
