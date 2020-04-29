@@ -1,6 +1,12 @@
 ## 1D additional tools
 
+make_freq_file.py: makes a frequency file from a FITS file, assuming that the channels are equally spaced and described accurately by the FITS header. Detailed documentation forthcoming.
 
+calculate_RMSF.py: Estimates the RMSF properties for a given frequency sampling. Detailed documentation forthcoming.
+
+mk_test_ascii_data.py: Creates an example/test dataset. Detailed documentation forthcoming.
+
+***
 
 ## 3D additional tools
 Since the memory footprint of 3D RM synthesis can be quite large, it can be the case that trying to run rmsynth3d and rmclean3d on very large cubes can overfill the available RAM, forcing the system to use swap memory (hard disk) which is considerably slower. Since each pixel is effectively processed independently, it can be better to break large files into smaller chunks (with a smaller number of image-plane pixels), running RM synthesis on each chunk, and assembling the output products back into larger files.
@@ -24,3 +30,12 @@ _filename_: one of the chunks to be assembled. The others must have the same fil
 -o: Overwrite existing file if present?
 
 The dimensions of the original image are stored in the FITS header of the chunks and used to reassemble the chunks to the original (image-plane) dimensions. The script will fail if not all chunks are present; it can only assemble the entire image plane together.
+
+***
+
+do_fitIcube.py: Fits Stokes I models per pixel to a Stokes I cube. Detailed documentation forthcoming.
+
+mk_test_cube_data.py: Creates a sample/test dataset. Detailed documentation forthcoming.
+
+extract_region.py: Cuts out a small (image-plane) region of a cube. Detailed documentation forthcoming.
+
