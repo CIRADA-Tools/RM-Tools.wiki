@@ -4,7 +4,8 @@
 **[[RMsynth1D|RMsynth1D]]  
 [[RMclean1D|RMclean1D]]  
 [[RMsynth3D|RMsynth3D]]  
-[[RMclean3D|RMclean3D]]**
+[[RMclean3D|RMclean3D]]
+[[QUfitting|QUfit]]**
 
 **[[Definitions and Reference|Definitions]]  
 [[Additional tools|Tools]]**
