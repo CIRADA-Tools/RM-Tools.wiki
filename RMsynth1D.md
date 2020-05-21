@@ -35,7 +35,7 @@ Setting the `-S` save arrays flag will create several files with the results of 
 `-i` Ignore the Stokes I spectrum (do not divide Stokes Q and U by the fitted Stokes I spectrum). Default behaviour is to fit and divide the Stokes I spectrum.  
 `-b` Use 64-bit float point numbers internally. Default is to use 32-bit numbers.  
 `-p` Output the figures to screen. Default is to not produce plots.  
-`-v` Verbose model: output the peak-fitting results to the terminal.  
+`-v` Verbose mode: output the peak-fitting results to the terminal.  
 `-S` Save the results to text files.  
 `-D` Turn on debugging messages and plots.  
 `-U Units` Supply a string with the name of the units (e.g., 'Jy/beam','K','mJy'). Used in the axis labels of the plots, and the text of the verbose outputs. Defaults to Jy/beam.
