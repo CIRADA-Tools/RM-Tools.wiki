@@ -70,7 +70,16 @@ Weighting of the input data can be applied, with two options being available cur
 Since the FDF is computed at discrete values, the spacing between computed samples and the distance in Faraday depth over which to sample must be defined. The default values for the maximum Faraday depth and Faraday depth sampling are calculated from Equations 61 and 63 of Brentjens & de Bruyn (2005) which give simple predictions for the FWHM of the RMSF, and the Faraday depth at which bandwidth depolarization become significant. The FWHM of the RMSF is estimated to be approximately 2*sqrt(3)/(wavelength^2_max - wavelength^2_min), using the maximum and minimum wavelengths of the input data. If a sampling size is not set by the user (with the `-d` flag), it then it will default to a fraction of the estimated FWHM; specifically it is set to FWHM/NSAMPLES, where NSAMPLES is the value set by the `-s` flag (defaults to 10). The default values produce FDFs that are heavily oversampled, which is mildly helpful for analysis but takes longer to compute, so lower oversampling values (coarser sampling) can often be used without sacrificing quality of the result.
 
 ### Stokes I modelling:
-To remove spectral effects, the Stokes I spectrum is fit by a model (a polynomial, by default of order 2), and the Stokes Q and U parameters are divided by the model I to give fractional Stokes parameters q and u.
+To remove spectral effects, the Stokes I spectrum is fit by a model (a polynomial, by default of order 2), and the Stokes Q and U parameters are divided by the model I to give fractional Stokes parameters q and u. Any problems that occurred during the model fitting process are reported in the IfitStat output. The standard error codes are:
+1 - 8: Issues with the numerical fitting routine (MPFIT), mostly associated with numerical underflow
+9: fit failed, reason unknown
+16: a fit parameter has become infinite/numerical overflow
++64 (can be added to other flags): model gives Stokes I values with S:N < 1 for at least one channel
++128 (can be added to other flags): model gives Stokes I values < 0 for at least one channel
+
+Stokes I values close to zero can cause problems for RM synthesis during the division to give the fractional Stokes parameters. All IfitStat values equal or greater than 128 indicate definite problems with the model; all values equal or greater than 64 indicate possible problems. Sources with Stokes I model problems should be carefully inspected to see if the RM synthesis results are affected.
+
+
 
 ### Peak fitting:
 RMsynth1D also implements a peak fitting algorithm to determine the RM and polarized intensity of a source with a precision better than the sampling size. This algorithm only identifies the brightest peak present, and does not search for or characterize any other structure in the FDF. The peak is identified by searching the FDF for the highest polarized intensity.* That sample and the two adjacent to it are extracted and a parabola is fitted to those 3 points. The horizontal and vertical coordinates of the top of the parabola are extracted and taken to the the RM and peak polarized flux respectively. Stokes Q and U values for the peak (which are used to calculate the polarization angle) are extracted by interpolating between the two nearest samples to the fitted Faraday depth of the peak.
