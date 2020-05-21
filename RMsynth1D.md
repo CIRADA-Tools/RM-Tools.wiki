@@ -1,7 +1,7 @@
 The 1D RM synthesis tools are used for performing RM synthesis on single lines of sight. There are two tools that differ only in the inputs: the base version takes a text file as input, while the _fromFITS version extracts values from a single pixel in the supplied FITS files but otherwise functions the same.
 
 ## Running
-If RMtools has been installed with terminal commands, then RMSynth1D can be invoked from the command line as `rmsynth1d <datafile> <options>`, otherwise it must be invoked as a Python script as `python <RMtools directory>/RMtools1D/do_RMsynth_1D.py <datafile> <options>`.
+If RMtools has been installed with terminal commands, then RMSynth1D can be invoked from the command line as `rmsynth1d <datafile> <options>`, otherwise it must be invoked as a Python script as `python <RMtools directory>/RMtools_1D/do_RMsynth_1D.py <datafile> <options>`.
 
 Invoking with the `-h` flag set will produce the help text with the list of option flags.
 
