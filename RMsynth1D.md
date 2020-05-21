@@ -98,7 +98,7 @@ The noise in the spectrum is used to derive errors in other calculated quantitie
 
 The uncertainty in the reported polarized intensity is equal to the noise in the RM spectrum. Uncertainties in the RM, polarization angle at lam0Sq_m2 (see below), and de-rotated polarization angle are computed using equations 51 - 53 from Brentjens & de Bruyn 2005.
 
-### Output values:
+## Output values:
 All the results of the source characterization and peak fitting are stored in a dictionary, and are saved to a text file and a JSON file if the `-S` flag is set. These are the values that are produced:  
 
 dFDFcorMAD: Estimated noise in the Faraday depth spectrum, computed using the median deviation from the median (MADFM) of polarized intensity in the spectrum as described above, and then correcting to be equivalent to a Gaussian sigma.  
