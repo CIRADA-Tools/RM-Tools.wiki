@@ -69,20 +69,27 @@ Since the FDF is computed at discrete values, the spacing between computed sampl
 
 Stokes I removal.
 
-Noise estimation.
-
 ### Peak fitting:
 RMsynth1D also implements a peak fitting algorithm to determine the RM and polarized intensity of a source with a precision better than the sampling size. This algorithm only identifies the brightest peak present, and does not search for or characterize any other structure in the FDF. The peak is identified by searching the FDF for the highest polarized intensity.* That sample and the two adjacent to it are extracted and a parabola is fitted to those 3 points. The horizontal and vertical coordinates of the top of the parabola are extracted and taken to the the RM and peak polarized flux respectively. Stokes Q and U values for the peak (which are used to calculate the polarization angle) are extracted by interpolating between the two nearest samples to the fitted Faraday depth of the peak.
 
 *: The two edge samples are not included in the search for the brightest peak, as this would cause the next step to fail.
 
-Peak characterization.
 
+### Noise and error estimation:
+The noise in the RM spectrum is determined two ways. First, the theoretical noise expected in the spectrum is calculated based on the noise in the frequency channels and the weighting scheme used. The full equations for how this is calculated are in the (upcoming) RM-Tools paper.
+
+The measured noise in the Faraday depth spectrum is computed as follows. First, the Faraday depth range within two RMSF FWHM on each side of the peak location is masked (giving a total masked area of 4 FWHM, if the peak is not near the edge of the computed spectrum). If the unmasked part of the spectrum is less than 30% of the computed spectrum, then the entire spectrum is used to calculated the noise, otherwise only the unmasked spectrum is used. 
+
+Two noise estimates are produced: one using the median absolute deviation from the median (MADFM), and the other is the straight root-mean-square (RMS). The noise is calculated from the MADFM is corrected to be equivalent to a Gaussian sigma. Since the Faraday depth spectrum is not deconvolved, the presence of (presumably small) side- lobes outside the masked region is expected to cause both noise estimate to be slightly higher than the true noise, however the MADFM is expected to be more outlier resistant.
+
+The noise in the spectrum is used to derive errors in other calculated quantities. By default, the theoretical noise is used. Since the measured noise is not expected to be fully reliable in the presence of uncleaned signal, it is not directly used. Most of the error equations are linear in the noise, so user can use the ratio of measured noise to theoretical noise to rescale the uncertainties on derived quantities if desired.
+
+The uncertainty in the reported polarized intensity is equal to the noise in the RM spectrum. Uncertainties in the RM, polarization angle at lam0Sq_m2 (see below), and de-rotated polarization angle are computed using equations 51 - 53 from Brentjens & de Bruyn 2005.
 
 ### Output values:
 All the results of the source characterization and peak fitting are stored in a dictionary, and are saved to a text file and a JSON file if the `-S` flag is set. These are the values that are produced:  
 
-dFDFcorMAD: Estimated noise in the Faraday depth spectrum, computed by masking 2 RMSF FWHMs around the peak and computing the median deviation from the median (MADFM) of polarized intensity in the remaining spectrum, and then correcting to be equivalent to a Gaussian sigma.  
+dFDFcorMAD: Estimated noise in the Faraday depth spectrum, computed using the median deviation from the median (MADFM) of polarized intensity in the spectrum as described above, and then correcting to be equivalent to a Gaussian sigma.  
 dFDFrms: As above, but simply taking the root-mean-square instead of MADFM.  
 phiPeakPIchan_rm2: Faraday depth of the sample with the highest polarized intensity. Accuracy is limited by the spacing between samples (set by the `-d` flag).  
 dPhiPeakPIchan_rm2: Error in Faraday depth. Does not account for quantization error.  
