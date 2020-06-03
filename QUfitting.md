@@ -48,7 +48,7 @@ There are currently 4 models implemented in RM-Tools:
 * m4: 'Two Faraday components with different Burn depolarization terms' (individual sigma values)
 * m11: Two Faraday thin components
 
-That that these models have default limits set on the parameter space they explore, particularly for the RM and sigmaRM parameters. Make sure to check that these limits are appropriate for your data, and modify as necessary before running!
+These models have default limits set on the parameter space they explore, particularly for the RM and sigmaRM parameters. Make sure to check that these limits are appropriate for your data, and modify as necessary before running! The limits are set in the model files as the `bounds` keyword for the relevant parameters.
 
 ### Creating new models
 Creating new models for QUfitting is straightforward; copying and modifying an existing model is the easiest way. Each model has two parts: a model equation (given by the `model` function at the top of the file), and parameter definitions.
