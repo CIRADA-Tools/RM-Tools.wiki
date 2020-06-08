@@ -10,15 +10,17 @@ RM-tools is a software package that implements rotation measure (RM) synthesis a
 Users who are new to RM-synthesis or the analysis of radio polarization data are encouraged to contact Cameron Van Eck (contact details below) who is happy to have discussions about the theory and observation of radio polarization and Faraday rotation.
 
 ### Citing RM-tools
-RM-tools was initially developed by Cormac Purcell, and active development has been taken over by [CIRADA](http://cirada.org). A paper describing RM-tools is being written, so please cite Purcell et al (in prep) where possible, and/or include a link to this Github repository.
+RM-tools was initially developed by Cormac Purcell, and active development has been taken over by [CIRADA](http://cirada.org). We have added RM-Tools to the Astronomical Source Code Library ([ASCL](ASCL.net)); it can be cited similar to an arXiv paper using the citation code [given here](https://ui.adsabs.harvard.edu/abs/2020ascl.soft05003P/exportcitation).
+
+A paper describing RM-tools is being written, so please check back later for information on how to reference that once it is published.
 
 ### Contact
 The current primary maintainer is Cameron Van Eck (cameron.van.eck (at) dunlap.utoronto.ca). If you find a bug or have a request for a new feature, please submit it through the Github 'Issues' page so that we can document it.
 
-RM-tools is a work in progress, so new features can still be added. If you have an idea for something you would like to see added to RM-tools, please submit a feature request through Github.
+RM-tools is a work in progress, so new features can still be added. If you have an idea for something you would like to see added to RM-tools, please submit a feature request through the Github Issues page.
 
 ### Acknowledgements
 
 We would like to thank the following individuals for their contributions to RM-tools, though direct code contributions, debugging, or testing: Alec Thomson, Mathew Alger, Boris Gbeasor, Anna Ordog, Jeroen Stil, Shinsuke Ideguchi, Shannon Vanderwoude, Bryan Gaensler, and Ariel Amaral.
 
-Last updated 28 August 2019.
+Last updated 7 June 2020.
