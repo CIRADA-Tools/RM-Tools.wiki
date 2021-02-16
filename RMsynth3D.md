@@ -5,6 +5,9 @@ If RMtools has been installed with terminal commands, then RMSynth3D can be invo
 
 Invoking with the `-h` flag set will produce the help text with the list of option flags.
 
+There are several [additional tools](Tools) to support 3D RM synthesis. If the cubes are too large to process efficiently, they can be divided into small chunks and reassembled after RM synthesis. If normalization by a Stokes I spectrum is desired, there is a tool for generating model spectra. For analysis of Faraday depth cubes, there is a pixel-wise peak-fitting script.
+
+
 ### Inputs
 RMsynth3D takes two input FITS files, and an ASCII file containing a list of channel frequencies. The FITS files are assumed to have a frequency axis and 1 or 2 non-degenerate position axes (which allows support for HEALPIX files), and any number of degenerate axes (axes of size 1). In principle, the axis ordering shouldn't matter, but not all edge cases have been tested. Each of the two input FITS files is assumed to contain one Stokes parameter; RM-tools does not currently support inputs with a non-degenerate Stokes axis.
 

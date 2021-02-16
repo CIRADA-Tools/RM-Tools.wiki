@@ -5,8 +5,8 @@
 [[RMclean1D|RMclean1D]]  
 [[RMsynth3D|RMsynth3D]]  
 [[RMclean3D|RMclean3D]]  
-[[QUfitting|QUfitting]]**
+[[QUfitting|QUfitting]]
+[[Additional tools|Tools]]**
 
 **[[Use in scripts/Jupyter|Scripting]]  
-[[Definitions and Reference|Definitions]]  
-[[Additional tools|Tools]]**
+[[Definitions and Reference|Definitions]]**

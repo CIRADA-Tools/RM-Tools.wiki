@@ -5,6 +5,8 @@ If RMtools has been installed with terminal commands, then RMclean3D can be invo
 
 Invoking with the `-h` flag will produce the help text with the list of option flags.
 
+If the cubes are too large to process efficiently, consider using the [additional tools](Tools) that can divide larger cubes into smaller sizes. For analyzing the output Faraday depth cubes consider the pixel-wise peak fitting [script](Tools).
+
 ### Inputs
 RMclean3D takes two files as inputs, a dirtyFDF cube and the corresponding RMSF cube, in the format output from RMsynth3D. Specifically, it expects the cubes to be in the multiple-file format, produced when the `-f` flag is not used. Supply any of the appropriate output files (\_real\_, \_im\_, or \_tot\_) for both the cube and the RMSF. Both the real and imaginary cubes must be present for code to run; the \_tot\_ cubes are not necessary.
 

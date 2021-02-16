@@ -11,7 +11,7 @@ The RM synthesis and RM clean tools can be imported as follows:
 `from RMtools_3D.do_RMclean_3D import run_rmclean`
 
 To call each of these functions:  
-1D RMsynth: `run_rmsynth(data, polyOrd=3, phiMax_radm2=None, dPhi_radm2=None, nSamples=10.0, weightType='variance', fitRMSF=False, noStokesI=False, phiNoise_radm2=1000000.0, nBits=32, showPlots=False, debug=False, verbose=False, log=print, units='Jy/beam', prefixOut='prefixOut', saveFigures=None)`  
+1D RMsynth: `run_rmsynth(data, polyOrd=3, phiMax_radm2=None, dPhi_radm2=None, nSamples=10.0, weightType='variance', fitRMSF=False, noStokesI=False, phiNoise_radm2=1000000.0, nBits=32, showPlots=False, debug=False, verbose=False, log=print, units='Jy/beam', prefixOut='prefixOut', saveFigures=None,fit_function='log')`  
 Returns `mDict, aDict` (a dictionary of results, and a dictionary of arrays, respectively).
 
 1D RMclean: `run_rmclean(mDictS, aDict, cutoff, maxIter=1000, gain=0.1, nBits=32, showPlots=False, verbose=False, log=print)`
