@@ -9,6 +9,8 @@ RM-tools is a software package that implements rotation measure (RM) synthesis a
 
 Users who are new to RM-synthesis or the analysis of radio polarization data are encouraged to contact Cameron Van Eck (contact details below) who is happy to have discussions about the theory and observation of radio polarization and Faraday rotation.
 
+![RM-Tools component diagram](/wiki/diagram.png)
+
 ### Citing RM-tools
 RM-tools was initially developed by Cormac Purcell, and active development has been taken over by [CIRADA](http://cirada.org). We have added RM-Tools to the Astronomical Source Code Library ([ASCL](ASCL.net)); it can be cited similar to an arXiv paper using the citation code [given here](https://ui.adsabs.harvard.edu/abs/2020ascl.soft05003P/exportcitation).
 
