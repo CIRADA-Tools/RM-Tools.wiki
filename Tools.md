@@ -1,5 +1,6 @@
 The following tools are also present in RM-Tools. Each has a corresponding terminal command to make it easier to access. All of the tools have built-in help that can be accessed with the `-h` flag; information on the specific flags that can be used with each tool can be found there.
 
+Each tool is described below, presented in the form of **script_name.py/`command_line_call`**:
 
 ## 1D additional tools
 
