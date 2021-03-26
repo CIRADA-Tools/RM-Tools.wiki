@@ -53,5 +53,5 @@ The dimensions of the original image are stored in the FITS header of the chunks
 
 **mk_test_cube_data.py/`rmtools_testdata3D`**: Creates a sample/test dataset suitable for rmsynth3d. Takes an input catalog of sources, such as present in RMtools_1D/cats/. Most parameters governing the resulting frequency cubes are hardcoded; look inside RMtools_3D/mk_test_cube_data.py to modify.
 
-**extract_region.py/`rmtools_testdata3D`**: Cuts out a small (image-plane) region of a cube. Region can be selected in either pixel or sky coordinates. Cutting on the 3rd axis can also be applied (but only in pixel coordinates).
+**extract_region.py/`rmtools_extractregion`**: Cuts out a small (image-plane) region of a cube. Region can be selected in either pixel or sky coordinates. Cutting on the 3rd axis can also be applied (but only in pixel coordinates).
 
