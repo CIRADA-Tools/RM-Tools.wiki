@@ -24,7 +24,7 @@ The _maxPI and _peakRM maps are calculated from the Faraday depth values sampled
 
 ### Parameters/Options
 `-h` Print the help documentation to the terminal.  
-`-i FITSI` Supply a FITS cube of Stokes I values (either data or modelled) that will be used to normalize the input Stokes Q and U values to be fractional polarizations. If not supplied, then the Q and U flux values are used.  
+`-i FITSI` Supply a FITS cube of Stokes I model values that will be used to normalize the input Stokes Q and U values to be fractional polarizations. If not supplied, then the Q and U flux values are used. Note that Stokes I should NOT be used here, as it is very noisy and will introduces significant errors into the RM synthesis. Stokes I model cubes can be generated using the [fitIcube tool](Tools).  
 `-n NOISEFILE` Supply an ASCII file with noise values for each channel (same format as the frequency file), which can be used to set the weighting scheme. Support for 2D or 3D noise is not yet implemented, but can be added if requested.  Requires that -w flag to be set to have any effect. If no noise file is supplied then all channels are assumed to have equal weight.  
 `-w WEIGHTTYPE` Supply the name of the weighting scheme to be used. Currently the only options are 'uniform' (default, all channels treated equally), or 'variance' (each channel weighted by the inverse square of the noise). Additional weightings can be added if requested.  
 `-t` Fit a Gaussian to the RMSF [False]. By default, the RMSF is determined by measuring the width of the half power level in the RMSF. This option will fit a Gaussian to the main lobe, and derive the FWHM from the Gaussian fit.  
@@ -45,7 +45,7 @@ Not yet determined, sorry!
 
 ## Algorithms
 
-RM-tools RM synthesis uses a non-grided discrete Fourier transform to compute the FDF. The advantage of this is that it automatically handles non-uniform sampling in wavelength^2 (which occurs because sampling is usually uniform in frequency) as well as gaps in sampling (which can come from combining data at different bands) without any artifacts introduced by re-griding the data. The cost of this is that FFT algorithms cannot be used, making the computation somewhat more expensive.
+RM-tools RM synthesis uses a non-gridded discrete Fourier transform to compute the FDF. The advantage of this is that it automatically handles non-uniform sampling in wavelength^2 (which occurs because sampling is usually uniform in frequency) as well as gaps in sampling (which can come from combining data at different bands) without any artifacts introduced by re-gridding the data. The cost of this is that FFT algorithms cannot be used, making the computation somewhat more expensive.
 
 Weighting of the input data can be applied, with two options being available currently: uniform and inverse variance. Uniform weighting (or no weights) treats every channel equally. This gives the smallest RMSF possible with a given set of data, at the cost of producing slightly noisier FDFs. Inverse variance weighting down-weights noisy channels, producing FDFs with lower noise at the cost of RMSF width. Inverse variance also requires that the noise be estimated accurately in order to produce optimum results. If all channels have the same noise levels then this is equivalent to uniform weighting.
 
