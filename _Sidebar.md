@@ -6,6 +6,7 @@
 [[RMsynth3D|RMsynth3D]]  
 [[RMclean3D|RMclean3D]]  
 [[QUfitting|QUfitting]]  
+[[Bandwidth depolarization corrections|Bandwidth]]
 [[Additional tools|Tools]]**
 
 **[[Use in scripts/Jupyter|Scripting]]  
