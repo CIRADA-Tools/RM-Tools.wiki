@@ -5,7 +5,7 @@ The top level RM-Tools tools have been designed to be importable into Jupyter no
 The RM-Tools package contains 3 Python modules: RMtools\_1D, RMtools\_3D, and RM\_utils. The top level tools can be accessed through the 1D and 3D modules, and the underlying functions are all accessible through the utilities module.
 
 The RM synthesis and RM clean tools can be imported as follows:  
-`from RMtools_1D.doRMsynth_1D import run_rmsynth`  
+`from RMtools_1D.do_RMsynth_1D import run_rmsynth`  
 `from RMtools_1D.do_RMclean_1D import run_rmclean`  
 `from RMtools_3D.do_RMsynth_3D import run_rmsynth`  
 `from RMtools_3D.do_RMclean_3D import run_rmclean`
