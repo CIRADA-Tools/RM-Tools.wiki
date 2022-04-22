@@ -74,7 +74,10 @@ Since the FDF is computed at discrete values, the spacing between computed sampl
 
 ### Stokes I modelling:
 To remove spectral effects, the Stokes I spectrum is fit by a model (a polynomial, by default of order 2), and the Stokes Q and U parameters are divided by the model I to give fractional Stokes parameters q and u. Any problems that occurred during the model fitting process are reported in the IfitStat output. The standard error codes are:  
-1 - 8: Issues with the numerical fitting routine (MPFIT), mostly associated with numerical underflow    
+0: Improper input parameters (not sure what would trigger this in RM-Tools?)
+1-4: One or more of the convergence criteria was met.
+5: Reached maximum number of iterations before converging.
+6-8: User defined limits for convergence are too small (should not occur, since RM-Tools uses default values)
 9: fit failed, reason unknown  
 16: a fit parameter has become infinite/numerical overflow  
 +64 (can be added to other flags): model gives Stokes I values with S:N < 1 for at least one channel  
