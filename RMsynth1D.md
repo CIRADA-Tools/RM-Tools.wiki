@@ -149,7 +149,7 @@ min_freq: lowest frequency used in the RM synthesis (i.e. with non-zero weight)
 max_freq: highest frequency used in the RM synthesis.  
 N_channels: Number of channels used in the RM synthesis.  
 median_channel_width: typical channel width, calculated by assuming that most channels are adjacent to each other (i.e. gaps between channels are relatively few).  
-fracPol: fractional polarization of the peak, equal to the ratio of ampPeakPIfit to Ifreq0 (and thus is not bias corrected).    
+fracPol: fractional polarization of the peak, equal to the ratio of ampPeakPIfitEff to Ifreq0 (and thus is bias corrected). (NOTE: This is as of version 1.2. Prior versions used the non-bias corrected polarized intensity)   
 sigmaAddQ  The sigmaAdd parameters are a metric of Faraday complexity, by looking at how much variance in the Stokes Q/U spectra is not accounted for by a Faraday thin model. This is calculated, with errors, separately for Stokes Q and U.
 dSigmaAddMinusQ  
 dSigmaAddPlusQ  
