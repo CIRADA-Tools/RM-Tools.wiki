@@ -4,6 +4,8 @@ The QUfitting module can be used to fit models to Stokes Q and U, extract model 
 
 QUfit is suitable for individual polarization spectra; no 3D version has been implemented or planned, in part due to the computational cost of the fitting process.
 
+QUfit using multinest sampling to explore the parameter space, find the best fit, and estimate the uncertainties in the fitted parameters. To do this, QUfit uses the `bilby` module, which provides an interface to a variety of multinest sampling packages. The default sampler used by Bilby is `dynesty`, but other samplers can be installed and used seamlessly. Based on experiments on the performance of different samplers, we recommend the `pymultinest` sampler, although it can sometimes be difficult to install.
+
 ## Running
 
 If RM-Tools has been installed with terminal commands, then QUfitting can be invoked from the command line as `qufit <datafile> <options>`, otherwise it must be invoked as a Python script as `python <RMtools directory>/RMtools_1D/do_QUfit_1D_mnset.py <datafile> <options>`.
@@ -11,6 +13,8 @@ If RM-Tools has been installed with terminal commands, then QUfitting can be inv
 Invoking with the `-h` flag set will produce the help text with the list of option flags.
 
 QUfit is not currently designed to be runable/importable in a script. This functionality could be developed if requested.
+
+
 
 ### Inputs
 QUfit expect an ASCII file in the same format as for RMsynth1D, with 7 columns: frequency (in Hz), Stokes I, Stokes Q, Stokes U, error in I, error in Q, error in U. Each row is a single channel. No header is expected.
@@ -38,6 +42,11 @@ Setting the `-v` flag activates verbose output, which causes QUfit to print the 
 `-d` Turn on debugging messages.  
 `-p` Output the figures to screen. Default is to save the plots without displaying them.  
 `-v` Verbose mode: output the fitting results to the terminal.  
+`--sampler SAMPLER`  Which sampler to use with Bilby (see https://lscsoft.docs.ligo.org/bilby/samplers.html) Default is dynesty.  
+`--ncores NCORES`    Number of cores to use for sampling [1].  
+`--nlive NLIVE`      Number of live points to use for sampling [300].  
+
+
 
 ### Default models
 A full description of polarization models is beyond the scope of this wiki; such descriptions can be found in papers like Burn (1966), Sokoloff et al. (1998), and Tribble (1991).
