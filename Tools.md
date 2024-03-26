@@ -50,6 +50,8 @@ The dimensions of the original image are stored in the FITS header of the chunks
 
 **`rmtools_peakfitcube`**: Applies the 1D RM spectrum characterization and peak-fitting methods pixel-wise to a 3D Faraday depth cube. Each of the resulting parameters/measurements is converted into a 2D map. By default only the most commonly interesting maps are saved, but all properties can be saved if desired. The names and meanings of the outputs match up with the 1D RM synthesis outputs, found [here](https://github.com/CIRADA-Tools/RM-Tools/wiki/RMsynth1D#output-values).
 
+**`rmtools_3DIrescale`**: Rescales Stokes I model parameters to a new reference frequency. Useful for converting Stokes I models to the same frequency as the polarization results (from 3D RM-synthesis/clean), or to a single user-selected reference frequency.
+
 **`rmtools_testdata3D`**: Creates a sample/test dataset suitable for rmsynth3d. Takes an input catalog of sources, such as present in RMtools_1D/cats/. Most parameters governing the resulting frequency cubes are hardcoded; look inside RMtools_3D/mk_test_cube_data.py to modify.
 
 **`rmtools_extractregion`**: Cuts out a small (image-plane) region of a cube. Region can be selected in either pixel or sky coordinates. Cutting on the 3rd axis can also be applied (but only in pixel coordinates).
