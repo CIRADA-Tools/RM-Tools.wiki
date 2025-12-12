@@ -112,37 +112,26 @@ The uncertainty in the reported polarized intensity is equal to the noise in the
 All the results of the source characterization and peak fitting are stored in a dictionary, and are saved to a text file and a JSON file if the `-S` flag is set. These are the values that are produced:  
 
 dFDFcorMAD: Estimated noise in the Faraday depth spectrum, computed using the median deviation from the median (MADFM) of polarized intensity in the spectrum as described above, and then correcting to be equivalent to a Gaussian sigma.  
-dFDFrms: As above, but simply taking the root-mean-square instead of MADFM.  
-phiPeakPIchan_rm2: Faraday depth of the sample with the highest polarized intensity. Accuracy is limited by the spacing between samples (set by the `-d` flag).  
-dPhiPeakPIchan_rm2: Error in Faraday depth. Does not account for quantization error.  
-ampPeakPIchan: Highest polarized intensity of any sample in the Faraday depth spectrum.  
-ampPeakPIchanEff: As above, but corrected for polarization bias if snrPIchan > 5. Correction formula is PI_eff = sqrt(PI^2 - 2.3\*dFDFth^2).  
-dAmpPeakPIchan: Error in polarized intensity, equal to dFDFth.  
-snrPIchan: Signal to noise ratio in the (peak sample) polarized intensity. Calculated as the ratio of polarized intensity (without bias correction) to theoretical noise.  
-indxPeakPIchan  
-peakFDFimagChan: Stokes U value of the peak sample.  
-peakFDFrealChan: Stokes Q values of the peak sample.  
-polAngleChan_deg: polarization angle at the peak sample Faraday depth, calculated from the Q and U values above, at a reference wavelength squared of lam0Sq_m2. 
-dPolAngleChan_deg: Error in the polarization angle above.  
-polAngle0Chan_deg: Derotated polarization angle (i.e. the angle at the point of emission), calculated by subtracting phiPeakPIchan_rm2\*lam0Sq_m2 from the polarization angle above.  
-dPolAngle0Chan_deg: Error in above.  
 phiPeakPIfit_rm2: Faraday depth found by fitting the peak.  
 dPhiPeakPIfit_rm2: Error in peak Faraday depth.  
 ampPeakPIfit: Polarized intensity found by fitting the peak, without bias correction.  
 ampPeakPIfitEff: As above, but corrected for polarization bias if snrPIfit > 5. Correction formula is PI_eff = sqrt(PI^2 - 2.3\*dFDFth^2).  
 dAmpPeakPIfit: Error in polarized intensity, equal to dFDFth.  
 snrPIfit: Signal to noise ratio in the (fitted) polarized intensity. Calculated as the ratio of polarized intensity (without bias correction) to theoretical noise.  
-indxPeakPIfit  
+indxPeakPIfit: Array index of the fitted location of the peak in the FDF.    
 peakFDFimagFit: Stokes U value at the fitted Faraday depth of the peak, calculated by interpolating between adjacent samples.  
 peakFDFrealFit: Stokes Q value at the fitted Faraday depth of the peak, calculated by interpolating between adjacent samples.  
 polAngleFit_deg: polarization angle at the fitted Faraday depth of the peak, calculated from the Q and U values above, at a reference wavelength squared of lam0Sq_m2.  
 dPolAngleFit_deg: Error in the polarization angle above.  
 polAngle0Fit_deg: Derotated polarization angle (i.e. the angle at the point of emission), calculated by subtracting phiPeakPIfit_rm2\*lam0Sq_m2 from the polarization angle above.   
 dPolAngle0Fit_deg: Error in above.   
-Ifreq0: Stokes I value of the polynomial fit at the reference frequency freq0_Hz. Used to convert all internal fractional polarizations into fluxes.   
+Ifreq0: Stokes I value of the polynomial fit at the reference frequency. Used to convert all internal fractional polarization values into the same units as the input data.   
 polyCoeffs: coefficients of the polynomial fit to Stokes I (from highest order to lowest).  
+polyCoeferr: errors in the polynomial coefficients (same ordering).  
+polyOrd: Order of polynomial fit to Stokes I.  
 IfitStat: code returned by Stokes I polynomial fit code. Positive numbers indicate success and negative numbers or zero indicate failure. 
 IfitChiSqRed: reduced chi-squared value of the polynomial fit to the Stokes I spectrum.  
+fit_function: type of polynomial fit to the Stokes I spectrum (linear or logarithmic).  
 lam0Sq_m2: The weighted average of the wavelength squared values of the channels used in the RM synthesis. As per Brentjens & de Bruyn (2005). this minimizes polarization angle swings between samples, so all angles in the Faraday depth spectrum correspond to this value of wavelength squared.  
 freq0_Hz: Frequency corresponding to lam0Sq_m2, this is the reference frequency for the Stokes I, Q, and U values.   
 fwhmRMSF: the full width at half max of the RMSF, by default computed from the theoretical formula in Brentjens & de Bruyn 2005, or found from a Gaussian fit if the `-t` flag is enabled.  
@@ -154,13 +143,13 @@ max_freq: highest frequency used in the RM synthesis.
 N_channels: Number of channels used in the RM synthesis.  
 median_channel_width: typical channel width, calculated by assuming that most channels are adjacent to each other (i.e. gaps between channels are relatively few).  
 fracPol: fractional polarization of the peak, equal to the ratio of ampPeakPIfitEff to Ifreq0 (and thus is bias corrected). (NOTE: This is as of version 1.2. Prior versions used the non-bias corrected polarized intensity)   
-sigmaAddQ  The sigmaAdd parameters are a metric of Faraday complexity, by looking at how much variance in the Stokes Q/U spectra is not accounted for by a Faraday thin model. This is calculated, with errors, separately for Stokes Q and U.
+sigmaAddQ: The sigmaAdd parameters are a metric of Faraday complexity, by looking at how much variance in the Stokes Q/U spectra is not accounted for by a Faraday thin model. This is calculated, with errors, separately for Stokes Q and U.
 dSigmaAddMinusQ  
 dSigmaAddPlusQ  
 sigmaAddU  
 dSigmaAddMinusU  
 dSigmaAddPlusU  
-sigmaAddC  sigmaAddC uses data from both Stokes Q and U together. In general this should provide better constraints on complexity, unless there are artifacts in the data that preferentially affect one Stokes parameter.
+sigmaAddC: sigmaAddC uses data from both Stokes Q and U together. In general this should provide better constraints on complexity, unless there are artifacts in the data that preferentially affect one Stokes parameter.
 dSigmaAddMinusC  
 dSigmaAddPlusC  
 
