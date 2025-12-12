@@ -42,12 +42,16 @@ Setting the `-S` save arrays flag will create several files with the results of 
 `-S` Save the results to text files.  
 `-D` Turn on debugging messages and plots.  
 `-U Units` Supply a string with the name of the units (e.g., 'Jy/beam','K','mJy'). Used in the axis labels of the plots, and the text of the verbose outputs. Defaults to Jy/beam.
+`-r, --super-resolution` Apply the modified method of Rudnick & Cotton (2023), which sets lambda^2_0 = 0 in order to make the real component of the RMSF's main lobe narrower.
 
 
 ### Calling inside a script
 If desired, it is possible to import RMsynth1D into Python and run it inside another script. To do this, use the following Python command: `from RMtools_1D.do_RMsynth_1D import run_rmsynth`. This allows the use of the `run_rmsynth()` function, which behaves identically to the command line version. The data is supplied as an array or list of 7 arrays, corresponding to the columns described above in Inputs. The other options defined by the input parameters/flags can be set as Python variables.
 
 ## Using the _fromFITS version
+
+***This function is deprecated. It has not been supported for several years, and will be removed in a future version.***
+
 RMsynth1D_fromFITS is a prototype of a variant of RMsynth1D that operates directly on FITS files, rather than requiring the user to write out a text file. The main inputs and outputs are the same as the base version, except as documented here.
 
 Instead of a single text file for input, it expect the following input parameters:
@@ -60,20 +64,20 @@ The x and y coordinates are assumed to be in pixel units, 1-indexed (following F
 
 There is also a `-I STOKESI_FITS` flag for the user to supply a Stokes I file. If supplied, the Stokes I spectrum is pulled from the same pixel; otherwise Stokes I is ignored.
 
-At this time, no uncertainty values can be supplied for this version. The code inputs an arbitrary error of 10^-3 flux units, so the outputs errors are not meaningful. If a user desires a version that can input uncertainty maps they should put in a feature request on GitHub.
+At this time, no uncertainty values can be supplied for this version. The code inputs an arbitrary error of 10^-3 flux units, so the outputs errors are not meaningful.
 
 ## Algorithms
 
 ### RM Synthesis:
 
-RM-tools RM synthesis uses a non-grided discrete Fourier transform to compute the FDF. The advantage of this is that it automatically handles non-uniform sampling in wavelength^2 (which occurs because sampling is usually uniform in frequency) as well as gaps in sampling (which can come from combining data at different bands) without any artifacts introduced by re-griding the data. The cost of this is that FFT algorithms cannot be used, making the computation somewhat more expensive.
+RM-tools RM synthesis uses a non-uniform discrete Fourier transform to compute the FDF. The advantage of this is that it automatically handles irregular sampling in wavelength^2 (which occurs because sampling is usually uniform in frequency) as well as gaps in sampling (which can come from combining data at different bands) without any artifacts introduced by re-griding the data. The cost of this is that FFT algorithms cannot be used, making the computation somewhat more expensive.
 
 Weighting of the input data can be applied, with two options being available currently: uniform and inverse variance. Uniform weighting (or no weights) treats every channel equally. This gives the smallest RMSF possible with a given set of data, at the cost of producing slightly noisier FDFs. Inverse variance weighting down-weights noisy channels, producing FDFs with lower noise at the cost of RMSF width. Inverse variance also requires that the noise be estimated accurately in order to produce optimum results. If all channels have the same noise levels then this is equivalent to uniform weighting.
 
 Since the FDF is computed at discrete values, the spacing between computed samples and the distance in Faraday depth over which to sample must be defined. The default values for the maximum Faraday depth and Faraday depth sampling are calculated from Equations 61 and 63 of Brentjens & de Bruyn (2005) which give simple predictions for the FWHM of the RMSF, and the Faraday depth at which bandwidth depolarization become significant. The FWHM of the RMSF is estimated to be approximately 2*sqrt(3)/(wavelength^2_max - wavelength^2_min), using the maximum and minimum wavelengths of the input data. If a sampling size is not set by the user (with the `-d` flag), it then it will default to a fraction of the estimated FWHM; specifically it is set to FWHM/NSAMPLES, where NSAMPLES is the value set by the `-s` flag (defaults to 10). The default values produce FDFs that are heavily oversampled, which is mildly helpful for analysis but takes longer to compute, so lower oversampling values (coarser sampling) can often be used without sacrificing quality of the result.
 
 ### Stokes I modelling:
-To remove spectral effects, the Stokes I spectrum is fit by a model (a polynomial, by default of order 2), and the Stokes Q and U parameters are divided by the model I to give fractional Stokes parameters q and u. Any problems that occurred during the model fitting process are reported in the IfitStat output. The standard error codes are:  
+To remove spectral effects, the Stokes I spectrum is fit by a model (by default a log-polynomial of order 2), and the Stokes Q and U parameters are divided by the model I to give fractional Stokes parameters q and u. Any problems that occurred during the model fitting process are reported in the IfitStat output. The standard error codes are:  
 0: Improper input parameters (not sure what would trigger this in RM-Tools?)
 1-4: One or more of the convergence criteria was met.
 5: Reached maximum number of iterations before converging.
@@ -156,4 +160,7 @@ dSigmaAddPlusQ
 sigmaAddU  
 dSigmaAddMinusU  
 dSigmaAddPlusU  
+sigmaAddC  sigmaAddC uses data from both Stokes Q and U together. In general this should provide better constraints on complexity, unless there are artifacts in the data that preferentially affect one Stokes parameter.
+dSigmaAddMinusC  
+dSigmaAddPlusC  
 
