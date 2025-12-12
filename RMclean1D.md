@@ -31,10 +31,12 @@ dPhiObserved_rm2, dAmpObserved, dPolAngleFitObserved_deg, dPolAngleFit0Observed_
 ### Parameters/Options
 `-h` Print the help documentation to the terminal.  
 `-c CUTOFF` Supply a number to set the CLEAN cutoff, in flux units or in sigma. Positive values are treated as flux units (same units as FDF). Negative values are treated as multiples of the theoretical noise level in the spectrum. Default value is -3 (3 sigma CLEAN threshold).  
+`-w WINDOW` Supply a number to set the cutoff for deeper windowed clean. After the initial cutoff is reached, windowed clean will continue only for the parts of the FDF close to existing clean components, until the window threshold is met. If this value is not set, windowed clean will not be used.  
 `-n MAXITER` Supply an integer to set the maximum number of clean components/iterations run on the FDF. Default value is 1000.  
 `-g GAIN` Supply a number to set the CLEAN loop gain (fraction of identified peak to be modeled as Clean component and subtracted). Default value is 0.1.  
 `-p` Show the output plots. Default is to not show plots.  
 `-v` Print verbose messages (including fit results) to terminal.
+`-S` Save the output arrays and plots.
 
 
 ### Calling inside a script
@@ -44,4 +46,6 @@ The current implementation of RMclean1D is strongly tied to the format of the ou
 
 
 ### Algorithms
-I will add a more detailed description of the underlying algorithms at a later date.
+RM-clean works effectively identically to classic Högbom clean in interferometry. For each iteration, it identifies the highest polarized intensity present in the FDF, then subtracts a version of the RMSF that has been shifted to the peak location and scaled by the peak amplitude (multiplied by the gain factor).  
+This repeats until the clean threshold is met, or until the maximum number of iterations has been reached, whichever comes first. If the windowed clean threshold has been set, then clean continues, but only searches part of the FDF peaks -- specifically, it creates windows around each current clean component with a width equal to the RMSF FWHM. These windows force CLEAN to only add new clean components near existing ones, preventing it from cleaning noise peaks far away from the actual signal. Windowed clean continues until it reaches the second threshold, or the maximum number of iterations is reached.  
+After the iterative portion finishes, the (delta-function) clean components are convolved by a Gaussian clean beam with a width equal to the RMSF main lobe. The convolved FDF is then re-added to the residual FDF from the iterations to produce the final clean FDF.
