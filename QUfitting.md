@@ -4,7 +4,7 @@ The QUfitting module can be used to fit models to Stokes Q and U, extract model 
 
 QUfit is suitable for individual polarization spectra; no 3D version has been implemented or planned, in part due to the computational cost of the fitting process.
 
-QUfit using multinest sampling to explore the parameter space, find the best fit, and estimate the uncertainties in the fitted parameters. To do this, QUfit uses the `bilby` module, which provides an interface to a variety of multinest sampling packages. The default sampler used by Bilby is `dynesty`, but other samplers can be installed and used seamlessly. Based on experiments on the performance of different samplers, we recommend the `pymultinest` sampler, although it can sometimes be difficult to install.
+QUfit using multinest sampling to explore the parameter space, find the best fit, and estimate the uncertainties in the fitted parameters. To do this, QUfit uses the `bilby` module, which provides an interface to a variety of multinest sampling packages. The default sampler used by Bilby is `dynesty`, but other samplers can be installed and used seamlessly. Based on experiments on the performance of different samplers, we have found `dynesty` and `nestle` work well in the cases we've tested.
 
 ## Running
 
