@@ -15,12 +15,14 @@ If you do not wish to install the package into your Python installation, the cod
 
 ### Prerequisites:
 
-RM-tools requires Python 3.5 or greater, and the following packages:  
+RM-tools requires Python 3.8 or greater, and the following packages:  
 numpy  
 scipy  
 matplotlib  
 astropy  
+tdqm  
+finufft  
 
-If QU-fitting is going to be used, pymultinest is also required. Installation instructions for pymultinest can be found [here](https://johannesbuchner.github.io/PyMultiNest/install.html).
+If QU-fitting is going to be used, bilby is also required along with one of the nested sampling packages it supports.
 
 If parallelization of RM-clean is going to be used, schwimmbad is required. Installation instructions can be found [here](https://schwimmbad.readthedocs.io/en/latest/install.html)
