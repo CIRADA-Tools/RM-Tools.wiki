@@ -51,12 +51,17 @@ Setting the `-v` flag activates verbose output, which causes QUfit to print the 
 ### Default models
 A full description of polarization models is beyond the scope of this wiki; such descriptions can be found in papers like Burn (1966), Sokoloff et al. (1998), and Tribble (1991).
 
-There are currently 4 models implemented in RM-Tools:
-* m1: 'Simple Faraday thin source'
-* m2: 'Single Faraday component with Burn depolarization' (Gaussian model)
-* m3: 'Two Faraday components with a common Burn depolarization term' (single Gaussian sigma)
-* m4: 'Two Faraday components with different Burn depolarization terms' (individual sigma values)
-* m11: Two Faraday thin components
+There are currently 10 models implemented in RM-Tools:
+* m1: Simple Faraday thin source
+* m11: Two Faraday thin components  
+* m111: Three Faraday thin components  
+* m2: Single Faraday component with Burn depolarization (Gaussian model)
+* m3: Two Faraday components with a common Burn depolarization term (single Gaussian sigma)
+* m4: Two Faraday components with different Burn depolarization terms (individual sigma values)
+* m5: Single component uniform slab (Burn slab)
+* m6: Two components of uniform slab
+* m7: Single component of turbulent mixed medium (i.e. both large-scale and turbulent magnetic components in the emitting volume)
+* m12: Single component of turbulent mixed medium with foreground Burn (turbulent) screen
 
 These models have default limits set on the parameter space they explore, particularly for the RM and sigmaRM parameters. Make sure to check that these limits are appropriate for your data, and modify as necessary before running! The limits are set in the model files as the `bounds` keyword for the relevant parameters.
 
