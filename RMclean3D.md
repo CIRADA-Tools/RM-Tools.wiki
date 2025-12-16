@@ -18,7 +18,8 @@ RMclean3D produces several output FITS files, as follows:
 
 ### Parameters/Options
 `-h` Print the help documentation to the terminal.  
-`-c CUTOFF_mJy` Supply a number to set the cutoff, in flux units. If a cutoff is not supplied then each pixel will be cleaned with the maximum number of clean components.  
+`-c CUTOFF` Supply a number to set the main CLEAN cutoff (in data brightness units). If a cutoff is not supplied then each pixel will be cleaned with the maximum number of clean components.  
+`-w WINDOW` Supply a value for the cutoff threshold (in data brightness units) for the deeper windowed clean. After the CUTOFF threshold is reached, CLEAN will continue down to the WINDOW threshold but only search for CLEAN components within 1 FWHM windows around existing CLEAN components.  [Not set by default, which disables the windowed CLEAN]  
 `-n MAXITER` Supply an integer to set the maximum number of CLEAN iterations to be performed per pixel. Default is 1000.  
 `-g GAIN` Supply a number to set the CLEAN loop gain (fraction of identified peak to be modeled as a CLEAN component and subtracted). Default value is 0.1.  
 `-o PREFIXOUT` Supply the filename prefix that the output files should have. This will be prepended to all the files saved.  
