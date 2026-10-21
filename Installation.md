@@ -2,6 +2,8 @@
 
 The simplest way to install RM-tools is to download the source code and install it using pip. This will ensure the core dependencies are satisfied and will set up the command line tools. The latest official release of RM-Tools is available on PyPi and can be installed directly with pip: `pip install RM-Tools`.
 
+If you want to use QU-fitting, some extra modules are required; the easiest way to get them is: `pip install RM-Tools[QUfitting]`
+
 If you wish to install the most recent version, the code can be downloaded [here](https://github.com/CIRADA-Tools/RM-Tools/archive/master.zip). To install: unzip the code, open a terminal and navigate to the unzipped directory, and execute: `pip install -e .`
 
 Not all aspects of RM-Tools are directly callable from the command line or conveniently accessible through import statements. It is recommended to find where RM-Tools is installed (or to directly install it to a convenient directly) so that these additional scripts can be accessed.
